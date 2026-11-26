@@ -1,0 +1,23 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('lokasi', function (Blueprint $table) {
+            $table->id('id_lokasi');
+            $table->string('nama_gedung', 100);
+            $table->string('lantai', 20);
+            $table->string('nama_ruangan', 100);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('lokasi');
+    }
+};

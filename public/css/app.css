@@ -1,0 +1,60 @@
+/* Tema LaporKampus: biru, putih, abu-abu */
+:root {
+    --lk-biru: #1d4ed8;
+    --lk-biru-tua: #1e3a8a;
+    --lk-abu: #f3f4f6;
+    --bs-primary: #1d4ed8;
+    --bs-primary-rgb: 29, 78, 216;
+    --bs-link-color: #1d4ed8;
+}
+
+body { background: var(--lk-abu); font-size: 0.95rem; }
+
+.btn-primary { --bs-btn-bg: var(--lk-biru); --bs-btn-border-color: var(--lk-biru);
+    --bs-btn-hover-bg: var(--lk-biru-tua); --bs-btn-hover-border-color: var(--lk-biru-tua);
+    --bs-btn-active-bg: var(--lk-biru-tua); --bs-btn-active-border-color: var(--lk-biru-tua); }
+.btn-outline-primary { --bs-btn-color: var(--lk-biru); --bs-btn-border-color: var(--lk-biru);
+    --bs-btn-hover-bg: var(--lk-biru); --bs-btn-hover-border-color: var(--lk-biru); }
+
+/* Sidebar */
+.sidebar { width: 250px; min-height: 100vh; background: var(--lk-biru-tua); color: rgba(40, 38, 87, 0.851); }
+.sidebar .merek { padding: 1.2rem 1.25rem; font-size: 1.25rem; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,.15); }
+.sidebar .menu-judul { padding: 1rem 1.25rem .35rem; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: rgba(0, 0, 0, 0.851); }
+.sidebar .nav-link { color: #282657d9; padding: .6rem 1.25rem; border-radius: 0; }
+.sidebar .nav-link i { width: 1.4rem; display: inline-block; }
+.sidebar .nav-link:hover { background: rgba(255,255,255,.1); color: #fff; }
+.sidebar .nav-link.active { background: var(--lk-biru); color: #fff; font-weight: 600; }
+.sidebar .pengguna-box { border-top: 1px solid rgba(255,255,255,.15); padding: 1rem 1.25rem; }
+
+@media (min-width: 992px) {
+    .sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+}
+
+.konten { min-width: 0; }
+.judul-halaman { font-weight: 700; color: #111827; }
+
+/* Kartu ringkasan dashboard */
+.kartu-ringkasan { border: 0; border-left: 5px solid var(--lk-biru); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.kartu-ringkasan .angka { font-size: 2rem; font-weight: 700; line-height: 1; }
+.kartu-ringkasan.kuning { border-left-color: #f59e0b; }
+.kartu-ringkasan.biru-muda { border-left-color: #0ea5e9; }
+.kartu-ringkasan.hijau { border-left-color: #16a34a; }
+
+.card { border: 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.card-header { background: #fff; font-weight: 600; }
+.table thead th { background: #e5e7eb; font-weight: 600; white-space: nowrap; }
+.foto-bukti { max-width: 100%; max-height: 320px; border-radius: .5rem; border: 1px solid #d1d5db; }
+
+/* Halaman login */
+.halaman-login { min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(rgba(30, 58, 138, 0.6), rgba(30, 58, 138, 0.6)),
+                url('/images/image.png') center / cover no-repeat;
+    padding: 1rem; }
+.kartu-login { width: 100%; max-width: 420px; }
+
+/* Riwayat status */
+.garis-waktu { list-style: none; padding-left: 0; margin: 0; }
+.garis-waktu li { position: relative; padding: 0 0 1rem 1.5rem; border-left: 2px solid #cbd5e1; margin-left: .4rem; }
+.garis-waktu li::before { content: ''; position: absolute; left: -7px; top: 3px; width: 12px; height: 12px;
+    border-radius: 50%; background: var(--lk-biru); }
+.garis-waktu li:last-child { border-left-color: transparent; padding-bottom: 0; }

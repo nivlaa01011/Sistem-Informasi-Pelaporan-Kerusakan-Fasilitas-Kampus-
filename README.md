@@ -175,3 +175,5 @@ Centang saat mencoba di komputer Anda:
 - **No application encryption key**: jalankan `php artisan key:generate`.
 - **Foto tidak tampil**: jalankan `php artisan storage:link`.
 - **Setelah mengubah `.env`**: hentikan `php artisan serve` (Ctrl + C) lalu jalankan lagi.
+
+# Sistem-Informasi-Pelaporan-Kerusakan-Fasilitas-Kampus-

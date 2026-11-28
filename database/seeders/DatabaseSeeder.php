@@ -45,15 +45,15 @@ class DatabaseSeeder extends Seeder
         Kategori::create(['nama_kategori' => 'Jaringan', 'deskripsi' => 'WiFi, router, dan kabel jaringan']);
 
         // 3. Lokasi
-        $ruang301 = Lokasi::create(['nama_gedung' => 'Gedung A', 'lantai' => '3', 'nama_ruangan' => 'Ruang 301']);
-        $ruang102 = Lokasi::create(['nama_gedung' => 'Gedung B', 'lantai' => '1', 'nama_ruangan' => 'Ruang 102']);
-        $toilet = Lokasi::create(['nama_gedung' => 'Gedung A', 'lantai' => '1', 'nama_ruangan' => 'Toilet Lantai 1']);
+        $ruang301 = Lokasi::create(['nama_gedung' => 'Gedung Margonda', 'lantai' => '3', 'nama_ruangan' => 'Ruang 301']);
+        $ruang102 = Lokasi::create(['nama_gedung' => 'Gedung Margonda', 'lantai' => '8', 'nama_ruangan' => 'Ruang 802']);
+        $toilet = Lokasi::create(['nama_gedung' => 'Gedung Margonda', 'lantai' => '5', 'nama_ruangan' => 'Toilet Lantai 5']);
 
         // 4. Fasilitas
-        $ac = Fasilitas::create(['id_kategori' => $elektronik->id_kategori, 'id_lokasi' => $ruang301->id_lokasi, 'kode_fasilitas' => 'AC-A301-01', 'nama_fasilitas' => 'AC Split 1 PK']);
-        $proyektor = Fasilitas::create(['id_kategori' => $elektronik->id_kategori, 'id_lokasi' => $ruang102->id_lokasi, 'kode_fasilitas' => 'PRJ-B102-01', 'nama_fasilitas' => 'Proyektor']);
-        Fasilitas::create(['id_kategori' => $furnitur->id_kategori, 'id_lokasi' => $ruang102->id_lokasi, 'kode_fasilitas' => 'KRS-B102-05', 'nama_fasilitas' => 'Kursi Kuliah']);
-        $keran = Fasilitas::create(['id_kategori' => $sanitasi->id_kategori, 'id_lokasi' => $toilet->id_lokasi, 'kode_fasilitas' => 'KRN-A101-02', 'nama_fasilitas' => 'Keran Wastafel']);
+        $ac = Fasilitas::create(['id_kategori' => $elektronik->id_kategori, 'id_lokasi' => $ruang301->id_lokasi, 'kode_fasilitas' => 'AC-302-J1', 'nama_fasilitas' => 'AC Split 1 PK']);
+        $proyektor = Fasilitas::create(['id_kategori' => $elektronik->id_kategori, 'id_lokasi' => $ruang102->id_lokasi, 'kode_fasilitas' => 'PRJ-802-J1', 'nama_fasilitas' => 'Proyektor']);
+        Fasilitas::create(['id_kategori' => $furnitur->id_kategori, 'id_lokasi' => $ruang102->id_lokasi, 'kode_fasilitas' => 'KRS-802-J1', 'nama_fasilitas' => 'Kursi Kuliah']);
+        $keran = Fasilitas::create(['id_kategori' => $sanitasi->id_kategori, 'id_lokasi' => $toilet->id_lokasi, 'kode_fasilitas' => 'KRN-502-J1', 'nama_fasilitas' => 'Keran Wastafel']);
 
         // 5. Contoh laporan agar dashboard langsung terisi
         // Laporan 1: masih Menunggu

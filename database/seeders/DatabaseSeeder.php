@@ -46,8 +46,8 @@ class DatabaseSeeder extends Seeder
 
         // 3. Lokasi
         $ruang301 = Lokasi::create(['nama_gedung' => 'Gedung Margonda', 'lantai' => '3', 'nama_ruangan' => 'Ruang 301']);
-        $ruang102 = Lokasi::create(['nama_gedung' => 'Gedung Margonda', 'lantai' => '8', 'nama_ruangan' => 'Ruang 802']);
-        $toilet = Lokasi::create(['nama_gedung' => 'Gedung Margonda', 'lantai' => '5', 'nama_ruangan' => 'Toilet Lantai 5']);
+        $ruang102 = Lokasi::create(['nama_gedung' => 'Gedung Jatiwaringin', 'lantai' => '8', 'nama_ruangan' => 'Ruang 802']);
+        $toilet = Lokasi::create(['nama_gedung' => 'Gedung Rawamangun', 'lantai' => '5', 'nama_ruangan' => 'Toilet Lantai 5']);
 
         // 4. Fasilitas
         $ac = Fasilitas::create(['id_kategori' => $elektronik->id_kategori, 'id_lokasi' => $ruang301->id_lokasi, 'kode_fasilitas' => 'AC-302-J1', 'nama_fasilitas' => 'AC Split 1 PK']);

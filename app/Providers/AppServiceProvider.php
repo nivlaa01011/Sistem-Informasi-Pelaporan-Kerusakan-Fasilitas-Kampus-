@@ -15,6 +15,10 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        if (str_contains(request()->getHost(), 'ngrok')) {
+            \Illuminate\Support\Facades\URL::forceScheme('https');
+        }
+
         // Panjang string bawaan aman untuk semua versi MySQL/MariaDB
         Schema::defaultStringLength(191);
 

@@ -9,9 +9,14 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\Teknisi\TugasController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CetakLaporanController;
 
 // Halaman awal diarahkan ke dashboard (yang belum login otomatis ke halaman login)
 Route::redirect('/', '/dashboard');
+
+Route::get('/create-symlink', function () {
+    symlink(storage_path('app/public'), public_path('storage'));
+});
 
 // Halaman untuk tamu (belum login)
 Route::middleware('guest')->group(function () {
@@ -27,11 +32,15 @@ Route::middleware('auth')->group(function () {
     // Pelapor (mahasiswa)
     Route::middleware('peran:pelapor')->group(function () {
         Route::resource('laporan', LaporanController::class)->parameters(['laporan' => 'laporan']);
+        Route::get('laporan/{laporan}/cetak', [CetakLaporanController::class, 'detail'])->name('laporan.cetak');
     });
 
     // Admin (verifikator)
     Route::middleware('peran:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('laporan', [AdminLaporanController::class, 'index'])->name('laporan.index');
+        // Cetak PDF (rute 'laporan/cetak' harus di atas 'laporan/{laporan}')
+        Route::get('laporan/cetak', [CetakLaporanController::class, 'rekap'])->name('laporan.cetak');
+        Route::get('laporan/{laporan}/cetak', [CetakLaporanController::class, 'detail'])->name('laporan.cetak-detail');
         Route::get('laporan/{laporan}', [AdminLaporanController::class, 'show'])->name('laporan.show');
         Route::put('laporan/{laporan}/status', [AdminLaporanController::class, 'ubahStatus'])->name('laporan.status');
         Route::post('laporan/{laporan}/tugas', [AdminLaporanController::class, 'tugaskan'])->name('laporan.tugas');
